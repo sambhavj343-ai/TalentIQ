@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Analysis | TalentIQ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Inter',sans-serif;
+  background:#F9FAFB;
+}
+
+.navbar-brand{
+  font-weight:700;
+  color:#2563EB !important;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:100px 0 50px;
+  text-align:center;
+}
+
+.hero h1{
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.hero p{
+  color:#6B7280;
+}
+
+/* ---------- PROGRESS BAR ---------- */
+.progress-container{
+  max-width:600px;
+  margin:0 auto 50px;
+}
+
+.progress{
+  height:30px;
+  border-radius:15px;
+}
+
+.progress-text{
+  text-align:center;
+  margin-top:10px;
+  font-weight:500;
+  color:#2563EB;
+}
+
+/* ---------- STEP CARDS ---------- */
+.step-card{
+  border-radius:14px;
+  padding:25px;
+  background:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+
+.step-card:hover{
+  transform: translateY(-6px);
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.step-number{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:#2563EB;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  margin:0 auto 15px;
+}
+
+/* ---------- RESULT CARDS ---------- */
+.result-card{
+  border-radius:14px;
+  padding:20px;
+  background:#fff;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  transition:all 0.3s ease;
+  margin-bottom:20px;
+}
+
+.result-card:hover{
+  transform: translateY(-6px);
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">TalentIQ</a>
+    <div class="ms-auto">
+      <a href="TalentIQ.html" class="btn btn-outline-primary btn-sm">Back</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>AI Analysis in Progress</h1>
+    <p>TalentIQ is analyzing your resume to find your skills and best-fit jobs. Please wait a few seconds...</p>
+  </div>
+</section>
+
+<!-- PROGRESS BAR -->
+<section class="progress-container">
+  <div class="progress">
+    <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:0%" id="aiProgress"></div>
+  </div>
+  <div class="progress-text" id="progressText">0% Completed</div>
+</section>
+
+<!-- AI WORK DETAILS -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">AI Analysis Workflow</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="step-card text-center">
+          <div class="step-number">1</div>
+          <h6>Resume Parsing</h6>
+          <p class="text-muted small">Converting PDF to text and extracting education, experience, and skills.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card text-center">
+          <div class="step-number">2</div>
+          <h6>Skill Analysis</h6>
+          <p class="text-muted small">Matching your skills with industry standards to identify strengths & gaps.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card text-center">
+          <div class="step-number">3</div>
+          <h6>Job Matching</h6>
+          <p class="text-muted small">Finding best-fit job opportunities based on your profile.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card text-center">
+          <div class="step-number">4</div>
+          <h6>Career Guidance</h6>
+          <p class="text-muted small">Providing tips, roadmap, and resume improvement suggestions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT PLACEHOLDER -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Your AI Analysis Results</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="result-card">
+          <h6>Skills Found</h6>
+          <ul class="mb-0 text-muted">
+            <li>HTML, CSS, JS, ReactJS</li>
+            <li>UI/UX Design</li>
+            <li>Problem Solving</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="result-card">
+          <h6>Missing Skills</h6>
+          <ul class="mb-0 text-muted">
+            <li>NodeJS</li>
+            <li>Backend Development</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="result-card">
+          <h6>Recommended Jobs</h6>
+          <ul class="mb-0 text-muted">
+            <li>Front-End Developer</li>
+            <li>UI/UX Designer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Next Steps</h2>
+    <p class="text-muted mb-4">Based on AI analysis, you can update your resume or apply to recommended jobs.</p>
+    <a href="upload.html" class="btn btn-primary btn-lg">Analyze Another Resume</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-3 text-muted">
+  © 2026 TalentIQ. All rights reserved.
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JS: Fake AI Progress -->
+<script>
+let progress = 0;
+const aiProgress = document.getElementById('aiProgress');
+const progressText = document.getElementById('progressText');
+
+function fakeProgress(){
+  if(progress < 100){
+    progress += Math.floor(Math.random()*10)+5;
+    if(progress>100) progress=100;
+    aiProgress.style.width = progress + '%';
+    progressText.textContent = progress + '% Completed';
+    setTimeout(fakeProgress, 500);
+  }
+}
+fakeProgress();
+</script>
+
+</body>
+</html>

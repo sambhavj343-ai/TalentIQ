@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TalentIQ – Career Explorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{
+  background:#f8fafc;
+  color:#1e293b;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* HERO */
+.hero{
+  padding:70px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#2563eb,#1e40af);
+  color:#ffffff;
+}
+
+.hero span{color:#93c5fd}
+
+/* CARD BOX */
+.card-box{
+  background:#ffffff;
+  border-radius:18px;
+  padding:25px;
+  transition:.3s;
+  height:100%;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  cursor:pointer;
+}
+
+.card-box:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 40px rgba(37,99,235,.25);
+}
+
+/* BUTTON */
+.btn-main{
+  background:#2563eb;
+  color:#ffffff;
+  border:none;
+  border-radius:30px;
+  padding:10px 24px;
+  font-weight:600;
+}
+
+.btn-main:hover{
+  background:#1d4ed8;
+}
+
+/* LOGO */
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#eff6ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#2563eb;
+  border:2px solid #2563eb;
+}
+
+/* SECTION TITLE */
+.section-title{text-align:center;margin-bottom:50px}
+
+/* FOOTER */
+footer{
+  background:#1e40af;
+  padding:15px;
+  text-align:center;
+  color:#e0e7ff;
+  margin-top:60px
+}
+
+/* FORM CARD */
+.company-form-card{
+  background:#f1f5f9;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+.company-form-card h6{
+  font-size:16px;
+  color:#2563eb;
+  margin-bottom:12px;
+}
+.company-form-card input, .company-form-card textarea{
+  border-radius:8px;
+  border:1px solid #cbd5e1;
+  padding:6px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1 class="fw-bold">Explore Careers by <span>Your Background</span></h1>
+  <p class="lead">Choose your field & discover roles, industries and companies</p>
+</section>
+
+<section class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card-box">
+        <h4 class="text-center mb-4">Career Details</h4>
+
+        <label class="form-label">Field / Degree</label>
+        <select class="form-select mb-3" id="field">
+          <option value="">-- Select --</option>
+          <option value="it">IT / CSE</option>
+          <option value="civil">Civil</option>
+          <option value="mech">Mechanical</option>
+          <option value="bba">BBA / Management</option>
+          <option value="accounts">Accounts / BCom</option>
+          <option value="design">Design / UI-UX</option>
+          <option value="marketing">Marketing</option>
+        </select>
+
+        <label class="form-label">Experience Level</label>
+        <select class="form-select mb-3" id="experience">
+          <option value="">-- Select --</option>
+          <option value="fresher">Fresher</option>
+          <option value="0-2">0–2 Years</option>
+          <option value="2plus">2+ Years</option>
+        </select>
+
+        <label class="form-label">Preferred Work Type</label>
+        <select class="form-select mb-3" id="worktype">
+          <option value="">-- Select --</option>
+          <option value="fulltime">Full-time</option>
+          <option value="internship">Internship</option>
+          <option value="remote">Remote</option>
+        </select>
+
+        <div class="text-center">
+          <button class="btn btn-main" onclick="findCareer()">Find Careers</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="results" class="mt-5"></div>
+</section>
+
+<footer>© 2026 TalentIQ • Career Intelligence</footer>
+
+<script>
+function findCareer(){
+  const f = document.getElementById("field").value;
+  const exp = document.getElementById("experience").value;
+  const wt = document.getElementById("worktype").value;
+  const r = document.getElementById("results");
+
+  const data={
+    it:{industry:"IT & Software",
+        roles:["Frontend Developer","Backend Developer","Full Stack Developer","Software Engineer","Data Analyst","Cloud Engineer","DevOps Engineer","QA Engineer","UI Engineer"],
+        companies:["Google","Microsoft","Amazon","Infosys","TCS","Wipro","Accenture"]},
+    civil:{industry:"Construction & Infrastructure",
+           roles:["Site Engineer","Project Engineer","Planning Engineer","Quantity Surveyor","Quality Engineer"],
+           companies:["L&T","DLF","Tata Projects","Shapoorji Pallonji","NBCC"]},
+    mech:{industry:"Manufacturing & Core Engineering",
+          roles:["Design Engineer","Production Engineer","Maintenance Engineer","Quality Engineer","R&D Engineer"],
+          companies:["Tata Motors","Mahindra","Bosch","Maruti Suzuki","Ashok Leyland"]},
+    bba:{industry:"Banking & Corporate",
+         roles:["Management Trainee","Business Analyst","HR Executive","Operations Executive","Relationship Manager"],
+         companies:["HDFC Bank","ICICI Bank","Axis Bank","Deloitte","EY","KPMG"]},
+    accounts:{industry:"Finance & Accounting",
+              roles:["Accountant","Auditor","Tax Consultant","Financial Analyst","Accounts Executive"],
+              companies:["PwC","EY","KPMG","Deloitte","Grant Thornton"]},
+    design:{industry:"Design & Creative",
+            roles:["UI Designer","UX Designer","Product Designer","Visual Designer","Interaction Designer"],
+            companies:["Adobe","Figma","Swiggy","Zomato","Flipkart"]},
+    marketing:{industry:"Sales & Marketing",
+               roles:["Digital Marketer","SEO Specialist","Content Strategist","Growth Marketer","Brand Manager"],
+               companies:["Unilever","Nestle","Byju’s","Paytm","Flipkart"]}
+  };
+
+  if(!data[f]){
+    r.innerHTML="<p class='text-warning text-center'>Please select a field</p>";
+    return;
+  }
+
+  let d = data[f];
+  let rolesHTML = d.roles.map(j=>`<li>${j}</li>`).join("");
+
+  // Companies HTML - card replaced by form on click
+  let compHTML = d.companies.map((c, idx)=>`
+  <div class="col-md-4" id="compContainer${idx}">
+    <div class="card-box d-flex gap-3 align-items-center company-card" onclick="showForm(${idx}, '${c}', '${d.industry}')">
+      <div class="logo">${c[0]}</div>
+      <div>
+        <h6 class="mb-0">${c}</h6>
+        <small class="text-secondary">${d.industry}</small>
+      </div>
+    </div>
+  </div>
+  `).join("");
+
+  r.innerHTML=`
+  <h2 class="text-center fw-bold mb-4">Career Suggestions</h2>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-6">
+      <div class="card-box">
+        <h5>Industry</h5>
+        <p>${d.industry}</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card-box">
+        <h5>Job Roles</h5>
+        <ul>${rolesHTML}</ul>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="mb-3">Top Hiring Companies</h4>
+  <div class="row g-4">${compHTML}</div>
+  `;
+}
+
+// SHOW FORM - replace company card
+function showForm(idx, company, industry){
+  const container = document.getElementById(`compContainer${idx}`);
+  container.innerHTML = `
+    <div class="company-form-card">
+      <h6>${company}</h6>
+      <form onsubmit="submitForm(event, '${company}')">
+        <div class="mb-2"><input type="text" class="form-control" placeholder="Full Name" required></div>
+        <div class="mb-2"><input type="email" class="form-control" placeholder="Email" required></div>
+        <div class="mb-2"><input type="tel" class="form-control" placeholder="Phone"></div>
+        <div class="mb-2"><textarea class="form-control" placeholder="Message / Resume Link" rows="2"></textarea></div>
+        <button class="btn btn-main w-100" type="submit">Submit</button>
+      </form>
+    </div>
+  `;
+}
+
+// FORM SUBMIT
+function submitForm(e, company){
+  e.preventDefault();
+  alert(`Application submitted to ${company}!`);
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>
+

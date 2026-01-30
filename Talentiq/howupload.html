@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upload Resume | TalentIQ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Inter',sans-serif;
+  background:#F9FAFB;
+  color:#1e293b;
+}
+
+.navbar-brand{
+  font-weight:700;
+  color:#2563EB !important;
+}
+
+/* ---------- SECTIONS ---------- */
+.upload-section{
+  padding:80px 0;
+}
+
+/* ---------- CARDS / BOXES ---------- */
+.card-upload,
+.drag-drop-box,
+.info-box,
+.step-card {
+  transition: all 0.3s ease;
+}
+
+.card-upload:hover,
+.drag-drop-box:hover,
+.info-box:hover,
+.step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* ---------- UPLOAD CARD ---------- */
+.card-upload{
+  border-radius:20px;
+  padding:40px;
+  background:#fff;
+  box-shadow:0 20px 50px rgba(0,0,0,0.08);
+}
+
+.drag-drop-box{
+  border:2px dashed #CBD5E1;
+  border-radius:16px;
+  padding:50px 20px;
+  cursor:pointer;
+  background:#F8FAFC;
+  transition: all 0.3s;
+}
+
+.drag-drop-box:hover{
+  background:#EEF2FF;
+}
+
+.drag-drop-box i{
+  font-size:50px;
+  color:#2563EB;
+  margin-bottom:15px;
+  transition: transform 0.3s;
+}
+
+.drag-drop-box:hover i{
+  transform: scale(1.2);
+}
+
+#fileName{
+  font-weight:500;
+  color:#16a34a;
+}
+
+/* ---------- BUTTON ---------- */
+.btn-upload{
+  border-radius:12px;
+  padding:12px 25px;
+  font-size:18px;
+  background:#2563EB;
+  color:#fff;
+  border:none;
+  transition: background 0.3s;
+}
+
+.btn-upload:hover{
+  background:#1d4ed8;
+  color:#fff;
+}
+
+/* ---------- STEP CARDS ---------- */
+.step-card{
+  border-radius:14px;
+  padding:25px;
+  background:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,0.06);
+}
+
+.step-card h6{
+  font-weight:600;
+}
+
+/* ---------- INFO BOXES ---------- */
+.info-box{
+  background:#E0F2FE;
+  border-left:5px solid #2563EB;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+/* ---------- HERO ---------- */
+section.text-center h1 span{
+  color:#2563EB;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="TalentIQ.html">TalentIQ</a>
+    <div class="ms-auto">
+      <a href="TalentIQ.html" class="btn btn-outline-primary btn-sm">Home</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="text-center py-5">
+  <div class="container">
+    <h1 class="fw-bold mb-3">Upload Your Resume</h1>
+    <p class="text-muted mb-0">
+      Let TalentIQ analyze your skills, find the best-fit jobs, and guide your career in seconds.
+    </p>
+  </div>
+</section>
+
+<!-- UPLOAD BOX -->
+<section class="upload-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <!-- CARD -->
+        <div class="card card-upload text-center mb-4">
+          <h4 class="fw-bold mb-3">Drag & Drop Your Resume</h4>
+          <p class="text-muted mb-4">PDF format only. TalentIQ securely analyzes your resume and provides personalized career guidance.</p>
+
+          <!-- DRAG & DROP -->
+          <div class="drag-drop-box mb-3" id="uploadBox">
+            <i class="bi bi-upload"></i>
+            <p class="mb-1">Drag & drop your file here</p>
+            <p class="text-muted">or click to select a file</p>
+            <input type="file" class="form-control" id="resumeInput" accept=".pdf" style="display:none;">
+            <p class="text-success mt-2" id="fileName" style="display:none;"></p>
+          </div>
+
+          <button class="btn-upload w-100" id="uploadBtn">Upload & Analyze</button>
+        </div>
+
+        <!-- INFO BOXES -->
+        <div class="info-box">
+          <strong>Safe & Secure:</strong> Your resume is processed securely. We never store your personal data.
+        </div>
+        <div class="info-box">
+          <strong>Quick Results:</strong> Get skill analysis, job matches, and career guidance in seconds.
+        </div>
+        <div class="info-box">
+          <strong>User Friendly:</strong> Designed for students, freshers, and job seekers to get instant insights.
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="mb-5 fw-bold">How TalentIQ Works</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="step-card h-100">
+          <div class="bg-primary text-white rounded-circle mx-auto mb-3" style="width:50px; height:50px; display:flex; align-items:center; justify-content:center; font-weight:600;">1</div>
+          <h6>Resume Parsing</h6>
+          <p class="text-muted small">PDF converted to text and key info extracted.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card h-100">
+          <div class="bg-primary text-white rounded-circle mx-auto mb-3" style="width:50px; height:50px; display:flex; align-items:center; justify-content:center; font-weight:600;">2</div>
+          <h6>Skill Analysis</h6>
+          <p class="text-muted small">Skills matched with industry requirements; gaps detected.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card h-100">
+          <div class="bg-primary text-white rounded-circle mx-auto mb-3" style="width:50px; height:50px; display:flex; align-items:center; justify-content:center; font-weight:600;">3</div>
+          <h6>Job Matching</h6>
+          <p class="text-muted small">Best-fit jobs suggested based on skills and experience.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card h-100">
+          <div class="bg-primary text-white rounded-circle mx-auto mb-3" style="width:50px; height:50px; display:flex; align-items:center; justify-content:center; font-weight:600;">4</div>
+          <h6>Career Guidance</h6>
+          <p class="text-muted small">Receive roadmap, resume tips, and interview prep guidance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Ready to Analyze Your Resume?</h2>
+    <p class="text-muted mb-4">Upload your resume and let TalentIQ guide your career with AI-powered insights.</p>
+    <button class="btn btn-primary btn-lg">Start Analysis</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-3 text-muted">
+  © 2026 TalentIQ. All rights reserved.
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Drag & click file select
+const resumeInput = document.getElementById('resumeInput');
+const fileName = document.getElementById('fileName');
+const uploadBox = document.getElementById('uploadBox');
+
+uploadBox.addEventListener('click', () => resumeInput.click());
+
+resumeInput.addEventListener('change', function(){
+  if(this.files.length > 0){
+    fileName.style.display = 'block';
+    fileName.textContent = "Selected File: " + this.files[0].name;
+  }
+});
+
+// Upload button action
+document.getElementById('uploadBtn').addEventListener('click', ()=>{
+  if(resumeInput.files.length===0){
+    alert("Please select a resume to upload.");
+  } else {
+    alert("Resume uploaded successfully! TalentIQ is analyzing...");
+    fileName.textContent = "";
+    resumeInput.value = "";
+  }
+});
+</script>
+</body>
+</html>
+

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile | TalentIQ</title>
+  <link rel="stylesheet" href="profile.css">
+  <style>
+    *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body{
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* LAYOUT */
+.profile-container{
+  display: flex;
+  padding: 60px 8%;
+  gap: 80px;
+}
+
+/* LEFT */
+.profile-left{
+  width: 280px;
+}
+
+.profile-pic img{
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-pic input{
+  display: none;
+}
+
+.profile-pic label{
+  display: block;
+  margin-top: 10px;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.profile-left h2{
+  margin-top: 20px;
+}
+
+.profile-left p{
+  color: #475569;
+}
+
+/* RESUME */
+.resume{
+  margin-top: 25px;
+}
+
+.resume input{ display:none; }
+
+.resume label{
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.resume span{
+  display:block;
+  margin-top:6px;
+  font-size:13px;
+  color:#475569;
+}
+
+/* RIGHT */
+.profile-right{
+  flex: 1;
+}
+
+.profile-right h1{
+  margin-bottom: 30px;
+}
+
+.field{
+  margin-bottom: 25px;
+}
+
+.field label{
+  display:block;
+  margin-bottom:6px;
+  color:#475569;
+}
+
+.field input,
+.field textarea{
+  width:100%;
+  border:none;
+  border-bottom:2px solid #cbd5f5;
+  padding:8px 4px;
+  background:transparent;
+  outline:none;
+}
+
+.field textarea{
+  height:80px;
+  resize:none;
+}
+
+button{
+  padding:12px 32px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+  </style>
+</head>
+<body>
+
+<div class="profile-container">
+
+  <!-- LEFT -->
+  <aside class="profile-left">
+    <div class="profile-pic">
+      <img id="profileImg" src="https://i.imgur.com/0y0y0y0.png">
+      <input type="file" id="imgUpload" accept="image/*">
+      <label for="imgUpload">Change Photo</label>
+    </div>
+
+    <h2 id="name"></h2>
+    <p id="title"></p>
+
+    <div class="resume">
+      <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx">
+      <label for="resumeUpload">Upload Resume</label>
+      <span id="resumeName"></span>
+    </div>
+  </aside>
+
+  <!-- RIGHT -->
+  <main class="profile-right">
+    <h1>Profile Details</h1>
+
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="email">
+    </div>
+
+    <div class="field">
+      <label>Location</label>
+      <input type="text" id="location" placeholder="India">
+    </div>
+
+    <div class="field">
+      <label>Skills</label>
+      <input type="text" id="skills" placeholder="HTML, CSS, JS">
+    </div>
+
+    <div class="field">
+      <label>About</label>
+      <textarea id="about" placeholder="Tell something about yourself..."></textarea>
+    </div>
+
+    <button onclick="saveProfile()">Save Profile</button>
+  </main>
+
+</div>
+
+<script src="profile.js"></script>
+<script>// LOAD LOGIN DATA
+name.innerText = localStorage.getItem("name") || "Your Name";
+title.innerText = localStorage.getItem("title") || "Your Role";
+email.value = localStorage.getItem("email") || "";
+
+// IMAGE PREVIEW
+imgUpload.addEventListener("change", e=>{
+  profileImg.src = URL.createObjectURL(e.target.files[0]);
+});
+
+// RESUME NAME
+resumeUpload.addEventListener("change", e=>{
+  resumeName.innerText = e.target.files[0].name;
+});
+
+// SAVE PROFILE
+function saveProfile(){
+  localStorage.setItem("location", location.value);
+  localStorage.setItem("skills", skills.value);
+  localStorage.setItem("about", about.value);
+  alert("Profile Saved ✅");
+}
+
+// LOAD SAVED PROFILE
+location.value = localStorage.getItem("location") || "";
+skills.value = localStorage.getItem("skills") || "";
+about.value = localStorage.getItem("about") || "";
+</script>
+
+</body>
+</html>

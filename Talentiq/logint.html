@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | TalentIQ</title>
+  <link rel="stylesheet" href="login.css">
+  <style>
+    *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body{
+  height: 100vh;
+  background: linear-gradient(120deg, #2563eb, #1e3a8a);
+  color: #fff;
+}
+
+/* ================= LAYOUT ================= */
+.login-wrapper{
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+}
+
+/* ================= LEFT ================= */
+.login-left{
+  max-width: 420px;
+}
+
+.login-left h1{
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.login-left p{
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* ================= RIGHT ================= */
+.login-right{
+  width: 360px;
+}
+
+.login-right h2{
+  font-size: 32px;
+  margin-bottom: 32px;
+}
+
+/* ================= INPUT ================= */
+.field{
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.field input{
+  width: 100%;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255,255,255,0.4);
+  outline: none;
+  color: #fff;
+  font-size: 16px;
+}
+
+.field label{
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.field input:focus + label,
+.field input:valid + label{
+  top: -12px;
+  font-size: 12px;
+  color: #fff;
+}
+
+/* ================= BUTTON ================= */
+button{
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #fff;
+  color: #2563eb;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover{
+  background: #e5e7eb;
+}
+
+  </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+
+  <!-- LEFT CONTENT -->
+  <div class="login-left">
+    <h1>Welcome to TalentIQ</h1>
+    <p>Build your professional profile and explore opportunities.</p>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="login-right">
+    <h2>Login</h2>
+
+    <div class="field">
+      <input type="text" id="loginName" required>
+      <label>Name</label>
+    </div>
+
+    <div class="field">
+      <input type="email" id="loginEmail" required>
+      <label>Email</label>
+    </div>
+
+    <div class="field">
+      <input type="text" id="loginTitle" required>
+      <label>Role (eg: Frontend Developer)</label>
+    </div>
+
+    <a href="profilet.html"><button onclick="loginUser()">Continue</button></a>
+  </div>
+
+</div>
+
+<script>
+function loginUser(){
+  localStorage.setItem("name", document.getElementById("loginName").value);
+  localStorage.setItem("email", document.getElementById("loginEmail").value);
+  localStorage.setItem("title", document.getElementById("loginTitle").value);
+
+  window.location.href = "profile.html"; // SAME profile page
+}
+</script>
+
+</body>
+</html>
